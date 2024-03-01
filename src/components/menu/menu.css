@@ -1,0 +1,12 @@
+.p-menubar {
+  justify-content: space-around;
+  align-items: normal;
+}
+.p-menuitem-link {
+  display: flex;
+  flex-direction: column;
+}
+.p-menuitem-icon {
+  font-size: 2.5rem;
+  margin: 0;
+}

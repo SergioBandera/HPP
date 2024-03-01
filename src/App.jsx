@@ -1,5 +1,10 @@
+import "primereact/resources/themes/lara-light-cyan/theme.css";
+import "primeicons/primeicons.css";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./router";
+
 function App() {
-  return <>Este es el futuro programa de Jaime</>;
+  return <RouterProvider router={router} />;
 }
 
 export default App;
