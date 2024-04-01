@@ -1,66 +1,67 @@
-import { Menubar } from "primereact/menubar";
 import "./menu.css";
-import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const Menu = () => {
-  const navigate = useNavigate();
-
   const menuItems = [
     {
       label: "Inicio",
       icon: "pi pi-home",
-      command: () => {
-        navigate("/");
-      },
+      link: "/",
     },
     {
       label: "Clientes",
       icon: "pi pi-users",
-      command: () => {
-        navigate("/clients");
-      },
+
+      link: "/clients",
     },
     {
       label: "Articulos",
       icon: "pi pi-cart-plus",
-      command: () => {
-        navigate("/articles");
-      },
+
+      link: "/articles",
     },
     {
       label: "OR's",
       icon: "pi pi-wrench",
 
-      command: () => {
-        navigate("/ors");
-      },
+      link: "/ors",
     },
     {
       label: "Incidencias",
       icon: "pi pi-phone",
-      command: () => {
-        navigate("/incidence");
-      },
+
+      link: "/incidence",
     },
     {
       label: "Hojas de Caja",
       icon: "pi pi-calculator",
-      command: () => {
-        navigate("/box-sheets");
-      },
+      link: "/box-sheets",
     },
     {
       label: "Administración",
       icon: "pi pi-chart-line",
-      command: () => {
-        navigate("/administration");
-      },
+      link: "/administration",
     },
   ];
 
   return (
-    <div className="card">
-      <Menubar model={menuItems} />
+    <div className="nav-container">
+      {menuItems.map((item) => {
+        return (
+          <NavLink
+            to={item.link}
+            key={item.label}
+            className={({ isActive }) =>
+              isActive ? "link-container isActive" : "link-container"
+            }
+          >
+            <div className="nav-item-container">
+              <i className={item.icon}></i>
+              <span className="nav-link">{item.label}</span>
+            </div>
+          </NavLink>
+        );
+      })}
     </div>
   );
 };

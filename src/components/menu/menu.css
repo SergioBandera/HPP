@@ -1,12 +1,36 @@
-.p-menubar {
-  justify-content: space-around;
-  align-items: normal;
+.nav-container {
+  display: flex;
+  justify-content: center;
+  background-color: rgb(233, 232, 232);
+  border: 1px solid rgb(158, 156, 156);
 }
-.p-menuitem-link {
+.link-container {
+  display: flex;
+  width: 15%;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+.link-container:hover {
+  background-color: rgb(226, 224, 224);
+}
+.isActive {
+  background-color: white;
+}
+.nav-item-container {
   display: flex;
   flex-direction: column;
 }
-.p-menuitem-icon {
-  font-size: 2.5rem;
-  margin: 0;
+
+a {
+  text-decoration: none;
+}
+i {
+  text-align: center;
+  color: black;
+  font-size: 1.5rem;
+}
+.nav-link {
+  color: black;
+  text-align: center;
 }
