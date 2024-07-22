@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "primereact/button";
 import NewFamilyForm from "../../components/new-family-form/NewFamilyForm";
 import NewArticleForm from "../../components/new-article-form/NewArticleForm";
-import DialogSupplier from "../../components/supplir-dialog/DialogSupplier";
+import DialogSupplier from "../../components/supplier-dialog/DialogSupplier";
 
 const Articles = () => {
   const [openFamilyForm, setOpenFamilyForm] = useState(false);

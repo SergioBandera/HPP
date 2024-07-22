@@ -1,25 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { Dialog } from "primereact/dialog";
 import { InputText } from "primereact/inputtext";
 import { FilterMatchMode } from "primereact/api";
+import { getSuppliers } from "../../utils/apiUtils";
 
 const DialogSupplier = ({ openSupplierList, isOpenSupplierList }) => {
   const [filters, setFilters] = useState({
     global: { value: null, matchMode: FilterMatchMode.CONTAINS },
   });
-  //TODO poner proveedores cuando los haya
-  const [products, setProducts] = useState([
-    { code: 123, supplier: "HPP Solutions" },
-    { code: 125, supplier: "Desinfecciones Banderas" },
-  ]);
+
+  const [products, setProducts] = useState([]);
   const columns = [
     { field: "code", header: "Código" },
-    { field: "supplier", header: "Proveedor" },
+    { field: "name", header: "Proveedor" },
   ];
-
+  const obtainSuppliers = async () => {
+    const response = await getSuppliers();
+    setProducts(response.familyList);
+  };
+  useEffect(() => {
+    if (openSupplierList) {
+      obtainSuppliers();
+    }
+  }, [openSupplierList]);
   const onCloseList = () => {
     setFilters("");
     isOpenSupplierList();

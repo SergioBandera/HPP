@@ -1,3 +1,10 @@
 .calendario > .p-inputtext {
   text-align: center;
 }
+.p-inputnumber-input {
+  text-align: center;
+}
+
+.input-error {
+  border-color: red;
+}
