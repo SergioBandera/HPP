@@ -13,13 +13,13 @@ import InputsArticleForm from "../inputs-article-form/InputsArticleForm";
 import { postArticles } from "../../utils/apiUtils";
 import ArticleConfirmDialog from "../article-confirm-dialog/ArticleConfirmDialog";
 
-const NewArticleForm = ({ isOpenArticleForm }) => {
+const NewArticleForm = ({ onClose }) => {
   const initialForm = {
     code: "",
     name: "",
     date: "",
     isStock: false,
-    stock: 0,
+    stock: 9999,
     minStock: 0,
     articlePriceNoTax: 0,
     articlePriceWithTax: 0,
@@ -100,7 +100,7 @@ const NewArticleForm = ({ isOpenArticleForm }) => {
             label="Cancelar"
             icon="pi pi-times"
             size="small"
-            onClick={isOpenArticleForm}
+            onClick={onClose}
           />
         </div>
       </div>
@@ -119,7 +119,7 @@ const NewArticleForm = ({ isOpenArticleForm }) => {
 };
 
 NewArticleForm.propTypes = {
-  isOpenArticleForm: PropTypes.func,
+  onClose: PropTypes.func,
 };
 
 export default NewArticleForm;

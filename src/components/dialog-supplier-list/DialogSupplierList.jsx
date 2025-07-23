@@ -7,7 +7,7 @@ import { InputText } from "primereact/inputtext";
 import { FilterMatchMode } from "primereact/api";
 import { getSuppliers } from "../../utils/apiUtils";
 
-const DialogSupplier = ({ openSupplierList, isOpenSupplierList }) => {
+const DialogSupplierList = ({ isOpenSupplierList, onClose }) => {
   const [filters, setFilters] = useState({
     global: { value: null, matchMode: FilterMatchMode.CONTAINS },
   });
@@ -22,13 +22,13 @@ const DialogSupplier = ({ openSupplierList, isOpenSupplierList }) => {
     setProducts(response.familyList);
   };
   useEffect(() => {
-    if (openSupplierList) {
+    if (isOpenSupplierList) {
       obtainSuppliers();
     }
-  }, [openSupplierList]);
+  }, [isOpenSupplierList]);
   const onCloseList = () => {
     setFilters("");
-    isOpenSupplierList();
+    onClose();
   };
   const onGlobalFilterChange = (event) => {
     const value = event.target.value;
@@ -42,7 +42,7 @@ const DialogSupplier = ({ openSupplierList, isOpenSupplierList }) => {
       header="Lista de Proveedores"
       closeOnEscape
       draggable={false}
-      visible={openSupplierList}
+      visible={isOpenSupplierList}
       style={{ width: "50vw" }}
       onHide={onCloseList}
     >
@@ -64,9 +64,9 @@ const DialogSupplier = ({ openSupplierList, isOpenSupplierList }) => {
   );
 };
 
-DialogSupplier.propTypes = {
-  openSupplierList: PropTypes.bool,
-  isOpenSupplierList: PropTypes.func,
+DialogSupplierList.propTypes = {
+  isOpenSupplierList: PropTypes.bool,
+  onClose: PropTypes.func,
 };
 
-export default DialogSupplier;
+export default DialogSupplierList;

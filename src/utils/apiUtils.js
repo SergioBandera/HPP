@@ -3,6 +3,11 @@ export const getSuppliers = async () => {
   const data = await response.json();
   return data;
 };
+export const getArticles = async () => {
+  const response = await fetch("http://localhost:27017/articles");
+  const data = await response.json();
+  return data;
+};
 export const postSuppliers = async (payload) => {
   const response = await fetch("http://localhost:27017/families/addNew", {
     method: "POST",

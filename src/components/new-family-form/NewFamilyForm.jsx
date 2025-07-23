@@ -5,7 +5,7 @@ import { useState } from "react";
 import { postSuppliers } from "../../utils/apiUtils";
 import SupplierConfirmDialog from "../supplier-confirm-dialog/SupplierConfirmDialog";
 
-const NewFamilyForm = ({ isOpenFamilyForm }) => {
+const NewFamilyForm = ({ onClose }) => {
   const [payload, setPayload] = useState({});
   const [isOpenDialog, setIsOpenDialog] = useState(false);
   const [fetchData, setFetchData] = useState([]);
@@ -64,7 +64,7 @@ const NewFamilyForm = ({ isOpenFamilyForm }) => {
             label="Cancelar"
             icon="pi pi-times"
             size="small"
-            onClick={isOpenFamilyForm}
+            onClick={onClose}
           />
         </div>
       </div>
@@ -78,7 +78,7 @@ const NewFamilyForm = ({ isOpenFamilyForm }) => {
 };
 
 NewFamilyForm.propTypes = {
-  isOpenFamilyForm: PropTypes.func,
+  onClose: PropTypes.func,
 };
 
 export default NewFamilyForm;
