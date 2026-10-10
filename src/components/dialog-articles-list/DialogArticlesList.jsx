@@ -6,8 +6,10 @@ import { Dialog } from "primereact/dialog";
 import { InputText } from "primereact/inputtext";
 import { FilterMatchMode } from "primereact/api";
 import { getArticles } from "../../utils/apiUtils";
+import { useAppContext } from "../../context/AppContext";
 
 const DialogArticlesList = ({ isOpenArticleList, onClose }) => {
+  const { setError, setIsLoading } = useAppContext();
   const [filters, setFilters] = useState({
     global: { value: null, matchMode: FilterMatchMode.CONTAINS },
   });
@@ -38,8 +40,16 @@ const DialogArticlesList = ({ isOpenArticleList, onClose }) => {
     { field: "description", header: "Descripción", sortable: true },
   ];
   const obtainArticles = async () => {
-    const response = await getArticles();
-    setProducts(response.articlesList);
+    setIsLoading(true);
+    try {
+      const response = await getArticles();
+      setProducts(response.articlesList || []);
+    } catch (error) {
+      setError(error?.message || "No se pudieron obtener los artículos");
+      setProducts([]);
+    } finally {
+      setIsLoading(false);
+    }
   };
   useEffect(() => {
     if (isOpenArticleList) {
@@ -76,7 +86,7 @@ const DialogArticlesList = ({ isOpenArticleList, onClose }) => {
         resizableColumns
         value={products}
         filters={filters}
-        tableStyle={{ minWidth: "40vw" }}
+        tableStyle={{ minWidth: "50vw" }}
         scrollable
       >
         {columns.map((col) => (

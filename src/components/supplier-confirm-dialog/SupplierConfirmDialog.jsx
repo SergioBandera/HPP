@@ -1,11 +1,11 @@
 import { Dialog } from "primereact/dialog";
 import PropTypes from "prop-types";
 
-const SupplierConfirmDialog = ({ isOpenDialog, data, closeDialog }) => {
+const SupplierConfirmDialog = ({ isOpenDialog, fetchedData, closeDialog }) => {
   return (
     <Dialog
       header={
-        data.code
+        fetchedData?.data?.code
           ? "Se ha añadido un nuevo proveedor"
           : "Error al añadir nuevo proveedor"
       }
@@ -13,13 +13,13 @@ const SupplierConfirmDialog = ({ isOpenDialog, data, closeDialog }) => {
       visible={isOpenDialog}
       onHide={closeDialog}
     >
-      {data.code ? (
+      {fetchedData?.data?.code ? (
         <>
-          <p>Proveedor: {data.name}</p>
-          <p>Código: {data.code}</p>
+          <p>Proveedor: {fetchedData.data.name}</p>
+          <p>Código: {fetchedData.data.code}</p>
         </>
       ) : (
-        data.msg
+        fetchedData.msg
       )}
     </Dialog>
   );
@@ -27,7 +27,7 @@ const SupplierConfirmDialog = ({ isOpenDialog, data, closeDialog }) => {
 
 SupplierConfirmDialog.propTypes = {
   isOpenDialog: PropTypes.bool,
-  data: PropTypes.object,
+  fetchedData: PropTypes.object,
   closeDialog: PropTypes.func,
 };
 

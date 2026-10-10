@@ -1,32 +1,48 @@
+const API_BASE_URL = "http://localhost:27017";
+
+const dispatchError = async (response) => {
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    const msg = errorText || response.statusText || "Error HTTP";
+    throw new Error(`HTTP ${response.status}: ${msg}`);
+  }
+  return response;
+};
+
+const handleFetch = async (fetchPromise) => {
+  try {
+    const response = await fetchPromise;
+    await dispatchError(response);
+    return await response.json();
+  } catch (error) {
+    throw new Error("Error de red" + " " + error);
+  }
+};
+
 export const getSuppliers = async () => {
-  const response = await fetch("http://localhost:27017/families");
-  const data = await response.json();
-  return data;
+  return await handleFetch(fetch(`${API_BASE_URL}/families`));
 };
+
 export const getArticles = async () => {
-  const response = await fetch("http://localhost:27017/articles");
-  const data = await response.json();
-  return data;
+  return await handleFetch(fetch(`${API_BASE_URL}/articles`));
 };
+
 export const postSuppliers = async (payload) => {
-  const response = await fetch("http://localhost:27017/families/addNew", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-  const data = await response.json();
-  return data;
+  return await handleFetch(
+    fetch(`${API_BASE_URL}/families/addNew`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  );
 };
+
 export const postArticles = async (payload) => {
-  const response = await fetch("http://localhost:27017/articles/addNew", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-  const data = await response.json();
-  return data;
+  return await handleFetch(
+    fetch(`${API_BASE_URL}/articles/addNew`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  );
 };

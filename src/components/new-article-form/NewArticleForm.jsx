@@ -12,6 +12,7 @@ import WarningDialogForm from "../warning-dialog-form/WarningDialogForm";
 import InputsArticleForm from "../inputs-article-form/InputsArticleForm";
 import { postArticles } from "../../utils/apiUtils";
 import ArticleConfirmDialog from "../article-confirm-dialog/ArticleConfirmDialog";
+import { useAppContext } from "../../context/AppContext";
 
 const NewArticleForm = ({ onClose }) => {
   const initialForm = {
@@ -32,6 +33,7 @@ const NewArticleForm = ({ onClose }) => {
   const [isOpenDialogConfirm, setIsOpenDialogConfirm] = useState(false);
   const [invalidForm, setInvalidForm] = useState(null);
   const [data, setData] = useState({});
+  const { setError, setIsLoading } = useAppContext();
   const onChangeForm = (e) => {
     const { name, value } = e.target;
     console.log(value);
@@ -69,16 +71,29 @@ const NewArticleForm = ({ onClose }) => {
   const showConfirmDialog = () => {
     setIsOpenDialogConfirm(true);
   };
+
   const handleConfirm = async () => {
     const invalidForm = checkIsFormCompleted(articleForm);
     if (invalidForm.length > 0) {
       setInvalidForm(invalidForm);
       setIsOpenDialog(true);
-    } else {
+      return;
+    }
+    setIsLoading(true);
+    try {
       setInvalidForm(null);
       const data = await postArticles(articleForm);
       setData(data);
       showConfirmDialog();
+    } catch (error) {
+      setError(error?.message || "Error al conectarse al servidor");
+      setData({
+        msg: "Error al añadir artículo",
+        detail: error?.message,
+      });
+      showConfirmDialog();
+    } finally {
+      setIsLoading(false);
     }
   };
 

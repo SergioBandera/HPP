@@ -6,8 +6,10 @@ import { Dialog } from "primereact/dialog";
 import { InputText } from "primereact/inputtext";
 import { FilterMatchMode } from "primereact/api";
 import { getSuppliers } from "../../utils/apiUtils";
+import { useAppContext } from "../../context/AppContext";
 
 const DialogSupplierList = ({ isOpenSupplierList, onClose }) => {
+  const { setError, setIsLoading } = useAppContext();
   const [filters, setFilters] = useState({
     global: { value: null, matchMode: FilterMatchMode.CONTAINS },
   });
@@ -18,8 +20,16 @@ const DialogSupplierList = ({ isOpenSupplierList, onClose }) => {
     { field: "name", header: "Proveedor" },
   ];
   const obtainSuppliers = async () => {
-    const response = await getSuppliers();
-    setProducts(response.familyList);
+    setIsLoading(true);
+    try {
+      const response = await getSuppliers();
+      setProducts(response.familyList || []);
+    } catch (error) {
+      setError(error?.message || "No se pudieron obtener los proveedores");
+      setProducts([]);
+    } finally {
+      setIsLoading(false);
+    }
   };
   useEffect(() => {
     if (isOpenSupplierList) {

@@ -4,11 +4,13 @@ import { InputText } from "primereact/inputtext";
 import { useState } from "react";
 import { postSuppliers } from "../../utils/apiUtils";
 import SupplierConfirmDialog from "../supplier-confirm-dialog/SupplierConfirmDialog";
+import { useAppContext } from "../../context/AppContext";
 
 const NewFamilyForm = ({ onClose }) => {
+  const { setError, setIsLoading } = useAppContext();
   const [payload, setPayload] = useState({});
   const [isOpenDialog, setIsOpenDialog] = useState(false);
-  const [fetchData, setFetchData] = useState([]);
+  const [fetchedData, setFetchedData] = useState([]);
 
   const closeDialog = () => {
     setIsOpenDialog(false);
@@ -25,15 +27,20 @@ const NewFamilyForm = ({ onClose }) => {
     }));
   };
   const confirmSupplier = async () => {
+    setIsLoading(true);
     try {
       const data = await postSuppliers(payload);
-      setFetchData(data);
+      setFetchedData(data);
       showDialog();
     } catch (error) {
-      showDialog();
-      setFetchData({
+      setError(error?.message || "Error al conectar con la BBDD");
+      setFetchedData({
         msg: "Error al conectar con la BBDD",
+        detail: error?.message,
       });
+      showDialog();
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -70,7 +77,7 @@ const NewFamilyForm = ({ onClose }) => {
       </div>
       <SupplierConfirmDialog
         isOpenDialog={isOpenDialog}
-        data={fetchData}
+        fetchedData={fetchedData}
         closeDialog={closeDialog}
       />
     </div>
