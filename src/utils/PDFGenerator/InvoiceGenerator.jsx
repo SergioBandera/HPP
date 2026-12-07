@@ -5,16 +5,23 @@ import jsPDF from "jspdf";
 import logo from "../../assets/logoHPP.png";
 import "jspdf-autotable";
 import PropTypes from "prop-types";
+import { useAppContext } from "../../context/AppContext";
 
 const InvoiceGenerator = ({ data }) => {
   const [pdfUrl, setPdfUrl] = useState(null);
   const [dialogVisible, setDialogVisible] = useState(false);
   const [logoBase64, setLogoBase64] = useState(null);
+  const {
+    applicationSettings,
+    isApplicationSettingsLoading,
+    setError,
+  } = useAppContext();
+  const iva = applicationSettings?.iva;
   const totalClean = data.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
-  const totalIVA = totalClean * 0.21;
+  const totalIVA = iva === undefined ? 0 : (totalClean * iva) / 100;
   const totalInvoice = totalClean + totalIVA;
   const tableData = data.map((item) => [
     item.description,
@@ -23,14 +30,37 @@ const InvoiceGenerator = ({ data }) => {
     item.total,
   ]);
   useEffect(() => {
-    fetch(logo)
-      .then((response) => response.blob())
-      .then((blob) => {
+    let isMounted = true;
+
+    const loadLogo = async () => {
+      try {
+        const response = await fetch(logo);
+        if (!response.ok) {
+          throw new Error("No se pudo cargar el logo de la factura.");
+        }
+        const blob = await response.blob();
         const reader = new FileReader();
-        reader.onloadend = () => setLogoBase64(reader.result);
+        reader.onloadend = () => {
+          if (isMounted) setLogoBase64(reader.result);
+        };
+        reader.onerror = () => {
+          if (isMounted) {
+            setError("No se pudo procesar el logo de la factura.");
+          }
+        };
         reader.readAsDataURL(blob);
-      });
-  }, []);
+      } catch (error) {
+        if (isMounted) {
+          setError(error.message || "No se pudo cargar el logo de la factura.");
+        }
+      }
+    };
+
+    loadLogo();
+    return () => {
+      isMounted = false;
+    };
+  }, [setError]);
 
   const createPDFContent = () => {
     const doc = new jsPDF();
@@ -95,7 +125,7 @@ const InvoiceGenerator = ({ data }) => {
     doc.setTextColor(0);
     [
       `Total Neto: ${totalClean.toFixed(2)}€`,
-      `Total 21% IVA: ${totalIVA.toFixed(2)}€`,
+      `Total ${iva}% IVA: ${totalIVA.toFixed(2)}€`,
       `Total Factura: ${totalInvoice.toFixed(2)}€`,
       "Forma de Pago: Transferencia bancaria",
     ].forEach((text, index) => {
@@ -117,6 +147,10 @@ const InvoiceGenerator = ({ data }) => {
     const doc = createPDFContent();
     doc.save("factura.pdf");
   };
+
+  if (isApplicationSettingsLoading || !applicationSettings) {
+    return <p>Cargando configuración de la aplicación...</p>;
+  }
 
   return (
     <div className="card flex justify-content-center">

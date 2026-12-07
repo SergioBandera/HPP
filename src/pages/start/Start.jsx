@@ -1,4 +1,5 @@
 import InvoiceGenerator from "../../utils/PDFGenerator/InvoiceGenerator";
+import VerifactuTestForm from "../../components/verifactu-test-form/VerifactuTestForm";
 
 const Start = () => {
   const data = [
@@ -10,6 +11,7 @@ const Start = () => {
   return (
     <div>
       <h1>Generador de PDFs</h1>
+      <VerifactuTestForm />
       <InvoiceGenerator data={data} />
     </div>
   );

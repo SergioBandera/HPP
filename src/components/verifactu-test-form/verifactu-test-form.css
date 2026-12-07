@@ -1,0 +1,43 @@
+.verifactu-test {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid #b6c8d6;
+  border-radius: 0.5rem;
+}
+
+.verifactu-test__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.verifactu-test__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.verifactu-test__form input {
+  min-width: 0;
+  padding: 0.55rem;
+}
+
+.verifactu-test__form button {
+  min-height: 2.5rem;
+}
+
+.verifactu-test__result {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f3f7fa;
+}
+
+.verifactu-test__error {
+  color: #a00000;
+}
+
+.verifactu-test__warning {
+  color: #8a4b00;
+  font-weight: 600;
+}

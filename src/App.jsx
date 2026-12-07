@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./router";
 import "primereact/resources/themes/lara-light-cyan/theme.css";
@@ -7,9 +8,52 @@ import "primeflex/primeflex.css";
 import { Dialog } from "primereact/dialog";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { useAppContext } from "./context/AppContext";
+import { getApplicationSettings } from "./mocks/applicationSettings.mock";
 
 function App() {
-  const { error, setError, isLoading, setIsLoading } = useAppContext();
+  const {
+    error,
+    setError,
+    isLoading,
+    setIsLoading,
+    setApplicationSettings,
+    setIsApplicationSettingsLoading,
+  } = useAppContext();
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadApplicationSettings = async () => {
+      try {
+        const settings = await getApplicationSettings();
+        if (
+          !settings ||
+          typeof settings.iva !== "number" ||
+          !Number.isFinite(settings.iva) ||
+          settings.iva < 0 ||
+          settings.iva > 100
+        ) {
+          throw new Error("La configuración de la aplicación no es válida.");
+        }
+        if (isMounted) setApplicationSettings(settings);
+      } catch (loadError) {
+        if (isMounted) {
+          setError(
+            loadError?.message ||
+              "No se pudo cargar la configuración de la aplicación.",
+          );
+        }
+      } finally {
+        if (isMounted) setIsApplicationSettingsLoading(false);
+      }
+    };
+
+    loadApplicationSettings();
+    return () => {
+      isMounted = false;
+    };
+  }, [setApplicationSettings, setError, setIsApplicationSettingsLoading]);
+
   const onCloseErrorDialog = () => {
     setError(null);
     setIsLoading(false);

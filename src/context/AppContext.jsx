@@ -1,20 +1,41 @@
 import PropTypes from "prop-types";
-import { createContext, useContext, useMemo, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 
 const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [applicationSettings, setApplicationSettings] = useState(null);
+  const [isApplicationSettingsLoading, setIsApplicationSettingsLoading] =
+    useState(true);
 
   const value = useMemo(
     () => ({
       error,
       isLoading,
+      applicationSettings,
+      isApplicationSettingsLoading,
       setError,
-      setIsLoading: setIsLoading,
+      setIsLoading,
+      setApplicationSettings,
+      setIsApplicationSettingsLoading,
     }),
-    [error, isLoading, setError, setIsLoading],
+    [
+      error,
+      isLoading,
+      applicationSettings,
+      isApplicationSettingsLoading,
+      setError,
+      setApplicationSettings,
+      setIsApplicationSettingsLoading,
+      setIsLoading,
+    ],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

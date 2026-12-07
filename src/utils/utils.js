@@ -1,13 +1,12 @@
-import { IVA } from "../constants";
-
 export const calcFullPrice = (
   name,
   cleanPrice,
   articleForm,
-  setArticleForm
+  setArticleForm,
+  iva,
 ) => {
   if (cleanPrice) {
-    const tax = (cleanPrice * IVA) / 100;
+    const tax = (cleanPrice * iva) / 100;
     const priceWithTax = cleanPrice + tax;
     if (name === "articlePriceNoTax") {
       setArticleForm({
@@ -39,10 +38,10 @@ export const calcNoTaxPrice = (
   name,
   fullPrice,
   articleForm,
-  setArticleForm
+  setArticleForm,
+  iva,
 ) => {
-  const tax = (fullPrice * IVA) / 100;
-  const priceWithoutTax = fullPrice - tax;
+  const priceWithoutTax = fullPrice / (1 + iva / 100);
   if (name === "articlePriceWithTax") {
     setArticleForm({
       ...articleForm,

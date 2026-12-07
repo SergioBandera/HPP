@@ -33,7 +33,12 @@ const NewArticleForm = ({ onClose }) => {
   const [isOpenDialogConfirm, setIsOpenDialogConfirm] = useState(false);
   const [invalidForm, setInvalidForm] = useState(null);
   const [data, setData] = useState({});
-  const { setError, setIsLoading } = useAppContext();
+  const {
+    applicationSettings,
+    isApplicationSettingsLoading,
+    setError,
+    setIsLoading,
+  } = useAppContext();
   const onChangeForm = (e) => {
     const { name, value } = e.target;
     console.log(value);
@@ -48,11 +53,27 @@ const NewArticleForm = ({ onClose }) => {
         break;
       case "articlePriceWithTax":
       case "sellFullPrice":
-        calcNoTaxPrice(name, value, articleForm, setArticleForm);
+        if (applicationSettings) {
+          calcNoTaxPrice(
+            name,
+            value,
+            articleForm,
+            setArticleForm,
+            applicationSettings.iva,
+          );
+        }
         break;
       case "articlePriceNoTax":
       case "sellPriceNoTax":
-        calcFullPrice(name, value, articleForm, setArticleForm);
+        if (applicationSettings) {
+          calcFullPrice(
+            name,
+            value,
+            articleForm,
+            setArticleForm,
+            applicationSettings.iva,
+          );
+        }
         break;
       default:
         setArticleForm({
@@ -96,6 +117,10 @@ const NewArticleForm = ({ onClose }) => {
       setIsLoading(false);
     }
   };
+
+  if (isApplicationSettingsLoading || !applicationSettings) {
+    return <p className="m-3">Cargando configuración de la aplicación...</p>;
+  }
 
   return (
     <div className="flex flex-column flex-wrap gap-3 mt-3 ">
